@@ -179,7 +179,9 @@ dim_dict =  {
 
 if __name__ == '__main__':
 
-    regions = ['M1', 'S1', 'HPC_peanut', 'VISp']
+    regions = ['M1', 'S1', 
+            #    'HPC_peanut', 'VISp'
+               ]
 
     print("Beginning..")
     for region in regions:

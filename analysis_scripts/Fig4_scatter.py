@@ -155,7 +155,8 @@ def plot_feature_scatter(df, data_path, session_key, region, dim, figpath):
     ax.set_xlabel('Dynamic Range')
     ax.set_ylabel('Autocorrelation Time')
     ax.set_zlabel('PSD non-DC')
-    fig.savefig('psth_scatter_0_%s.pdf' % region)
+    # fig.savefig('psth_scatter_0_%s.pdf' % region)
+    fig.savefig(PATH_DICT['figs'] + '/psth_scatter_0_%s.pdf' % region)
 
     fig = plt.figure(figsize=(4, 4))
     ax = fig.add_subplot()
@@ -179,7 +180,8 @@ def plot_feature_scatter(df, data_path, session_key, region, dim, figpath):
     # # ax.set_ylabel('Autocorrelation Time')
     # ax.set_ylabel('PSD non-DC')
 
-    with open('dyn_range_fft.pkl', 'wb') as f:
+    # with open('dyn_range_fft.pkl', 'wb') as f:
+    with open(PATH_DICT['tmp'] + '/dyn_range_fft.pkl', 'wb') as f:
         pickle.dump(dyn_range, f)
         pickle.dump(fft, f)
 

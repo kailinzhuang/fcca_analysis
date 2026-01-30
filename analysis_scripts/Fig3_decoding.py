@@ -176,7 +176,10 @@ def inset_calculation(df, region, session_key):
     return pca_auc, fca_auc
 
 if __name__ == '__main__':
-
+    print(PATH_DICT['tmp'])
+    print(PATH_DICT['df'])
+    print(PATH_DICT['figs'])
+    print('')
     regions = ['M1_psid', 'S1_psid', 'HPC_peanut', 'VISp']
 
     include_rand_control = True
@@ -195,7 +198,7 @@ if __name__ == '__main__':
     r2_sup_across_regions = []
     sessions_per_region = []
     for region in regions:
-
+        print(f"region: {region}")
         loader_kwargs[region]['use_highd'] = True
 
         df, session_key = load_decoding_df(region, **loader_kwargs[region])        

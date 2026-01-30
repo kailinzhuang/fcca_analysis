@@ -165,12 +165,16 @@ def PSTH_plot(top_neurons_df, region, data_path, session_key, df):
                 if n_ >= 10:
                     break
                 x_ = x[df_.iloc[0]['top_neurons'][i, j]]
-                if np.max(x_) < 0.05:
+                
+                # avg across trials
+                x_avg = np.mean(x_, axis=0)
+                
+                if np.max(x_avg) < 0.05:
                     continue
                 else:
-                    ax.plot(time, x_, colors[i], alpha=0.5)
+                    ax.plot(time, x_avg, colors[i], alpha=0.5)
                     n_ += 1
-                    xplotted.append(x_)
+                    xplotted.append(x_avg)
 
             ax.set_ylim(ylim_dict[region])
             ax.set_yticks(ytick_dict[region])
@@ -216,9 +220,12 @@ dim_dict = {
 }
 
 if __name__ == '__main__':
-
+    print(PATH_DICT['tmp'])
+    print(PATH_DICT['df'])
+    print(PATH_DICT['figs'])
+    print('')
     figpath = PATH_DICT['figs']
-    regions = ['VISp']
+    regions = ['M1', 'S1']
     for region in regions:    
         data_path = get_data_path(region)
         df, session_key = load_decoding_df(region, **loader_kwargs[region])
